@@ -48,6 +48,18 @@ def index():
         "index.html", message=message, status_class=status_class
     )
 
+@app.route("/health", methods=["GET"])
+def health():
+    """Mengembalikan status kesehatan aplikasi dalam format JSON."""
+    return {"status": "ok", "service": "portal-login-devsecops"}
+
+
+@app.route("/tentang", methods=["GET"])
+def tentang():
+    """Menampilkan informasi singkat tentang aplikasi."""
+    return "Portal Login DevSecOps - belajar-devsecops-pipeline"
+
+
 if __name__ == "__main__":
     init_db()
     app.run(host="0.0.0.0", port=5000)  # nosemgrep
